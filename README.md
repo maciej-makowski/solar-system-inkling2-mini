@@ -1,5 +1,7 @@
 # newton-wasm
 
+Live demo: https://maciej-makowski.github.io/solar-system-inkling2-mini/
+
 A from-scratch 3D N-body solar-system simulation in Rust + WebAssembly + WebGL2.
 No frameworks, no npm build chain. Just `cargo` + `wasm-pack` + a static file server.
 
