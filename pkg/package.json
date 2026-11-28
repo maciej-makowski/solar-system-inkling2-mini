@@ -1,0 +1,15 @@
+{
+  "name": "newton-wasm",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "newton_wasm_bg.wasm",
+    "newton_wasm.js",
+    "newton_wasm.d.ts"
+  ],
+  "main": "newton_wasm.js",
+  "types": "newton_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
