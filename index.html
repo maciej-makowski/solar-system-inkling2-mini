@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>newton-wasm | 3D N-body solar system</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+
+  <div id="hud">
+    <div class="hud-row">
+      <span class="hud-label">FPS</span><span id="hud-fps">—</span>
+      <span class="hud-label">step</span><span id="hud-step">0</span>
+      <span class="hud-label">time</span><span id="hud-time">0 d</span>
+    </div>
+    <div class="hud-row">
+      <span class="hud-label">energy drift</span><span id="hud-energy">—</span>
+      <span class="hud-label">1PN</span><span id="hud-1pn">off</span>
+    </div>
+  </div>
+
+  <div id="panel">
+    <h1>newton-wasm</h1>
+    <div class="control">
+      <label for="preset">Preset</label>
+      <select id="preset">
+        <option value="solar_system">Real solar system</option>
+        <option value="figure_eight">Figure-eight 3-body</option>
+        <option value="binary">Binary + circumbinary</option>
+        <option value="lyapunov_l1">L1 Lyapunov</option>
+        <option value="retrograde_moon">Retrograde moon</option>
+      </select>
+    </div>
+
+    <div class="control">
+      <label for="step-count">Steps per frame</label>
+      <input id="step-count" type="range" min="1" max="200" value="20">
+      <span id="step-count-val">20</span>
+    </div>
+
+    <div class="control">
+      <button id="pause">Pause</button>
+      <button id="reset">Reset</button>
+    </div>
+
+    <div class="control">
+      <label><input id="1pn" type="checkbox"> 1PN correction</label>
+      <label><input id="bloom" type="checkbox" checked> Bloom</label>
+      <label><input id="trails" type="checkbox" checked> Trails</label>
+    </div>
+
+    <div class="control">
+      <label for="camera-mode">Camera</label>
+      <select id="camera-mode">
+        <option value="orbit">Orbit (free)</option>
+        <option value="follow">Follow body</option>
+      </select>
+      <select id="follow-body"></select>
+    </div>
+
+    <details id="edit-details">
+      <summary>Edit initial conditions</summary>
+      <div class="control">
+        <label for="edit-body">Body</label>
+        <select id="edit-body"></select>
+      </div>
+      <div class="control"><label for="edit-mass">Mass</label><input id="edit-mass" type="number" step="0.0001"></div>
+      <div class="control"><label for="edit-px">Position x</label><input id="edit-px" type="number" step="0.1"></div>
+      <div class="control"><label for="edit-py">Position y</label><input id="edit-py" type="number" step="0.1"></div>
+      <div class="control"><label for="edit-pz">Position z</label><input id="edit-pz" type="number" step="0.1"></div>
+      <div class="control"><label for="edit-vx">Velocity x</label><input id="edit-vx" type="number" step="0.01"></div>
+      <div class="control"><label for="edit-vy">Velocity y</label><input id="edit-vy" type="number" step="0.01"></div>
+      <div class="control"><label for="edit-vz">Velocity z</label><input id="edit-vz" type="number" step="0.01"></div>
+      <div class="control"><button id="edit-apply">Apply</button></div>
+    </details>
+  </div>
+</div>
+
+<script type="module">
+import init, { Physics } from './pkg/newton_wasm.js';
+window.newtonWasm = { Physics };
+</script>
+<script type="module" src="./viewer.js"></script>
+</body>
+</html>

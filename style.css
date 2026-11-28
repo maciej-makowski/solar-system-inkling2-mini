@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #05050a; color: #e8ecf5; font-family: 'Segoe UI', system-ui, sans-serif; }
+#app { position: relative; width: 100vw; height: 100vh; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+#gl:active { cursor: grabbing; }
+
+#hud { position: absolute; top: 12px; right: 12px; background: rgba(10,10,20,0.55); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 14px; font-family: ui-monospace, monospace; font-size: 12px; line-height: 1.6; min-width: 160px; }
+.hud-row { display: flex; gap: 6px; align-items: baseline; }
+.hud-label { color: #9aa3b8; text-transform: uppercase; font-size: 10px; letter-spacing: 0.08em; margin-left: auto; }
+.hud-row #hud-fps, .hud-row #hud-step, .hud-row #hud-time, .hud-row #hud-energy, .hud-row #hud-1pn { color: #fff; font-weight: 600; }
+
+#panel { position: absolute; top: 12px; left: 12px; width: 280px; background: rgba(10,10,20,0.62); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; overflow-y: auto; max-height: calc(100vh - 24px); }
+#panel h1 { font-size: 16px; margin: 0 0 10px; letter-spacing: 0.05em; text-transform: uppercase; color: #cdd5e8; }
+.control { margin: 8px 0; }
+.control label { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #b8c0d6; cursor: pointer; }
+.control label input[type="checkbox"] { accent-color: #6fa8ff; }
+.control label input[type="range"] { flex: 1; accent-color: #6fa8ff; }
+.control label[for] { flex-direction: column; align-items: flex-start; gap: 4px; }
+#step-count-val { font-family: ui-monospace, monospace; font-size: 11px; }
+select, input[type="number"] { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #e8ecf5; border-radius: 6px; padding: 6px 8px; font-size: 12px; }
+select:focus, input[type="number"]:focus { outline: 1px solid #6fa8ff; border-color: #6fa8ff; }
+button { width: 100%; background: rgba(111,168,255,0.18); border: 1px solid rgba(111,168,255,0.4); color: #dbe8ff; padding: 8px 10px; border-radius: 8px; font-size: 13px; cursor: pointer; font-weight: 500; }
+button:hover { background: rgba(111,168,255,0.3); }
+button:active { background: rgba(111,168,255,0.4); }
+.control button { margin: 4px 0; }
+#pause, #reset { font-size: 12px; padding: 7px 8px; }
+#panel details { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); }
+#panel summary { cursor: pointer; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #9aa3b8; }
+#panel details summary:hover { color: #cdd5e8; }
